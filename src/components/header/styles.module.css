@@ -1,0 +1,26 @@
+.header {
+    width: 100%;
+    position: fixed;
+    background: var(--accent);
+    box-shadow: 0px 4px 4px 0px #0000003D;
+}
+
+.header_nav {
+    width: 100%;
+    display: flex;
+    color: var(--accent-text);
+}
+
+.header_nav ul {
+    padding: 22px;
+    cursor: pointer;
+}
+
+.header_nav ul:hover {
+    background: var(--accent-bg);
+}
+
+.active_tab {
+    color: var(--accent-active-text);
+    background: var(--accent-bg);
+}
