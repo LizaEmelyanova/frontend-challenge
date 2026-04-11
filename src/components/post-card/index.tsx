@@ -3,14 +3,16 @@ import { Heart, HeartBorder } from "@/assets/icons"
 
 import styles from './styles.module.css'
 
-
 interface PostCardProps {
     img_url: string
-    // isLike: boolean
+    isFavourite: boolean
+    onClick: () => void
 }
 
 export const PostCard = ({
-    img_url
+    img_url,
+    isFavourite,
+    onClick
 }: PostCardProps) => {
     const [isHovered, setIsHovered] = useState(false)
     const [isLikeHovered, setIsLikeHovered] = useState(false)
@@ -18,18 +20,19 @@ export const PostCard = ({
     return (
         <article
             className={styles.card}
-            onMouseEnter={() => setIsHovered(true)}
+            onMouseOver={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            <img className={styles.card_img} src={img_url} alt="" />
+            <img className={styles.card_img} src={img_url} alt="cat" />
             {isHovered && (
                 <div
                     className={styles.card_like}
-                    onMouseEnter={() => setIsLikeHovered(true)}
+                    onMouseOver={() => setIsLikeHovered(true)}
                     onMouseLeave={() => setIsLikeHovered(false)}
+                    onClick={onClick}
                 >
-                    {isLikeHovered ? (
-                        <Heart color="#F24E1E" />
+                    {isLikeHovered || isFavourite ? (
+                        <Heart color={isFavourite ? '#FF3A00' : '#F24E1E'} />
                     ) : (
                         <HeartBorder color="#F24E1E" />
                     )}
