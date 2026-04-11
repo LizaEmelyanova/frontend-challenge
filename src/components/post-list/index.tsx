@@ -7,7 +7,7 @@ export const PostList = ({
     data,
     onClick
 }: {
-    data: Image[],
+    data: Image[] | null,
     onClick: (img: Image) => void
 }) => {
     return (

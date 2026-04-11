@@ -25,7 +25,7 @@ export const Posts = () => {
 
         getAllCats()
         .then((data) => {
-            const res: Image[] = data.map(item => ({
+            const res: Image[] = data.map((item: Image) => ({
                 id: item.id,
                 url: item.url,
                 isFavourite: checkIsFavourite(item.id)
@@ -47,7 +47,7 @@ export const Posts = () => {
             addFavouriteCat(img)
         }
 
-        setData(prev => prev.map(item => item.id === img.id ? {...item, isFavourite: !item.isFavourite} : item))   
+        setData(prev => prev && prev.map(item => item.id === img.id ? {...item, isFavourite: !item.isFavourite} : item))   
     }
 
     return (
