@@ -7,12 +7,12 @@ export const PostList = ({
     data,
     onClick
 }: {
-    data: Image[],
+    data: Image[] | null,
     onClick: (img: Image) => void
 }) => {
     return (
         <>
-            {data.length > 0 ? (
+            {data && data.length > 0 ? (
                 <section className={styles.post_list}>
                     {data.map((img, i) => (
                         <PostCard
