@@ -39,6 +39,14 @@
   flex-direction: column;
 }
 
+body {
+  overflow-x: hidden;
+}
+
+main {
+  padding: 100px 0;
+}
+
 h1,
 h2 {
   font-family: var(--heading);
@@ -67,6 +75,7 @@ h2 {
 
 .container {
   max-width: 1400px;
+  height: 100%;
   margin: 0 auto;
   padding: 0 40px;
 }

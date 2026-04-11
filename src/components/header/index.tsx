@@ -20,7 +20,7 @@ export const Header = () => {
                 <nav className={styles.header_nav}>
                     {tabs.map(tab => (
                         <ul
-                            id={tab.id}
+                            key={tab.id}
                             className={activeTab === tab.id ? styles.active_tab: ''}
                             onClick={() => setActiveTab(tab.id)}
                         >
