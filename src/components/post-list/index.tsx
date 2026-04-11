@@ -7,16 +7,16 @@ export const PostList = ({
     data,
     onClick
 }: {
-    data: Image[] | null,
+    data: Image[],
     onClick: (img: Image) => void
 }) => {
     return (
         <>
-            {data && data.length > 0 ? (
+            {data.length > 0 ? (
                 <section className={styles.post_list}>
-                    {data.map(img => (
+                    {data.map((img, i) => (
                         <PostCard
-                            key={img.id}
+                            key={`${img.id}_${i}`}
                             img_url={img.url}
                             isFavourite={img.isFavourite}
                             onClick={() => onClick(img)}
