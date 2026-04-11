@@ -1,4 +1,4 @@
-import { Header, PostList } from '@/components'
+import { Header, Posts } from '@/components'
 
 function App() {
   return (
@@ -6,11 +6,10 @@ function App() {
       <Header />
       <main>
         <div className="container">
-          <PostList />
+          <Posts />
         </div>
       </main>
     </>
   )
 }
-
 export default App
